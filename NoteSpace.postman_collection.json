@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "NoteSpace API",
+    "_postman_id": "notespace-local-api",
+    "description": "Koleksi endpoint untuk aplikasi NoteSpace (http://localhost:8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/register", "host": ["{{base_url}}"], "path": ["api","register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"budi\",\n  \"email\": \"budi@test.com\",\n  \"password\": \"pass123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"budi\",\n  \"password\": \"pass123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts (CRUD)",
+      "item": [
+        {
+          "name": "GET - Semua Catatan",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/posts", "host": ["{{base_url}}"], "path": ["api","posts"] }
+          }
+        },
+        {
+          "name": "GET - Catatan by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/posts/1", "host": ["{{base_url}}"], "path": ["api","posts","1"] }
+          }
+        },
+        {
+          "name": "GET - ID Tidak Ada (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/posts/9999", "host": ["{{base_url}}"], "path": ["api","posts","9999"] }
+          }
+        },
+        {
+          "name": "POST - Tambah Catatan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/posts", "host": ["{{base_url}}"], "path": ["api","posts"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Catatan Baru\",\n  \"body\": \"Ini isi catatan baru yang saya buat.\",\n  \"author\": \"budi\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update Catatan",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/posts/1", "host": ["{{base_url}}"], "path": ["api","posts","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Judul yang Sudah Diperbarui\",\n  \"body\": \"Isi catatan setelah diedit.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "DELETE - Hapus Catatan",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/posts/1", "host": ["{{base_url}}"], "path": ["api","posts","1"] }
+          }
+        },
+        {
+          "name": "DELETE - ID Tidak Ada (false positive)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/posts/9999", "host": ["{{base_url}}"], "path": ["api","posts","9999"] }
+          }
+        }
+      ]
+    }
+  ]
+}
